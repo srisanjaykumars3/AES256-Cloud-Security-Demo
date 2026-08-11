@@ -1,0 +1,16 @@
+{
+  "name": "aes256-cloud-security-demo",
+  "version": "1.0.0",
+  "description": "## Project Objective This project is an academic cybersecurity demonstration showing how files can be securely encrypted within a user's browser before being uploaded to cloud storage. This zero-knowledge approach ensures that the cloud provider (or an attacker compromising the cloud) never gains access to the plaintext data or the encryption keys.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "http-server": "^14.1.1",
+    "puppeteer": "^25.5.0"
+  }
+}

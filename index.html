@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES-256 Cloud File Security Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <h1>AES-256 Cloud File Security</h1>
+                <p class="subtitle">Real-Time Encryption & Decryption Demonstration</p>
+            </div>
+            <button id="presentationModeBtn" class="outline-btn">Presentation Mode</button>
+        </header>
+
+        <main id="mainContent">
+            <div class="grid-container">
+                <!-- Encryption / Decryption Panel -->
+                <section class="card action-panel">
+                    <h2>File Operations</h2>
+                    
+                    <div class="file-drop-area" id="fileDropArea">
+                        <span class="drop-text">Drag & Drop or Click to Select File</span>
+                        <input type="file" id="fileInput" />
+                    </div>
+
+                    <div id="fileInfo" class="file-info hidden">
+                        <div class="file-details">
+                            <span class="label">Filename:</span> <span id="fileName">...</span><br>
+                            <span class="label">Size:</span> <span id="fileSize">...</span><br>
+                            <span class="label">Type:</span> <span id="fileType">...</span>
+                        </div>
+                    </div>
+
+                    <div class="password-group">
+                        <label for="passwordInput">Encryption/Decryption Password:</label>
+                        <input type="password" id="passwordInput" placeholder="Enter secure password" />
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="encryptBtn" class="primary-btn">Encrypt & Simulate Cloud</button>
+                        <button id="decryptBtn" class="secondary-btn">Decrypt File</button>
+                    </div>
+
+                    <div id="statusMessage" class="status-message"></div>
+                </section>
+
+                <!-- Cloud Simulation Panel -->
+                <section class="card cloud-panel">
+                    <h2>Cloud Storage Simulation</h2>
+                    <div class="simulation-area">
+                        <div class="node local-node">
+                            <div class="icon">💻</div>
+                            <span>Local Device</span>
+                        </div>
+                        <div class="pathway">
+                            <div class="data-packet" id="dataPacket"></div>
+                        </div>
+                        <div class="node cloud-node">
+                            <div class="icon">☁️</div>
+                            <span>Cloud Server</span>
+                        </div>
+                    </div>
+                    <div class="simulation-status" id="simulationStatus">
+                        Simulation — encrypted file would be stored in cloud storage.
+                    </div>
+                    <div class="logs-container" id="cryptoLogs">
+                        <div class="log-header">Cryptographic Operations Log</div>
+                        <!-- Logs will be appended here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Educational Info -->
+            <section class="card educational-info">
+                <h2>Security Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3>AES-256-GCM</h3>
+                        <p>Provides both data confidentiality and authenticity (Galois/Counter Mode). It ensures the file cannot be read or tampered with without the correct key.</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>PBKDF2 Key Derivation</h3>
+                        <p>Derives a strong 256-bit encryption key from your password using HMAC-SHA256 with 100,000 iterations to resist brute-force attacks.</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Salt & IV</h3>
+                        <p>A random Salt ensures identical passwords produce different keys. A unique 12-byte IV (Initialization Vector) ensures the same file encrypted twice produces different ciphertexts.</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Zero-Knowledge Architecture</h3>
+                        <p>All cryptographic operations happen entirely within your browser. No plaintext data, passwords, or keys ever leave your device. This simulates a secure end-to-end encrypted cloud storage model.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
